@@ -21,7 +21,8 @@ for(let [width,height] of [[1280,720],[390,844]]){
  console.log(await p.locator('h2').innerText())
 }
 await p.setViewportSize({width:960,height:540})
-await p.keyboard.press('End')
+await p.locator('nav button').nth(18).click()
+await p.screenshot({path:'contact-preview.jpg'})
 const pixels=await sharp(await p.screenshot()).ensureAlpha().raw().toBuffer()
 if(jsQR(pixels,960,540)?.data!==await p.locator('.contact a').getAttribute('href'))throw Error('QR mismatch')
 await b.close()
@@ -31,6 +32,7 @@ await b.close()
 
 
 await sharp({create:{width:800,height:Math.ceil(slides.length/2)*225,channels:3,background:'black'}}).composite(tiles).toFile('preview.jpg')
+
 
 
 

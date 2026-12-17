@@ -211,10 +211,9 @@ footer>button:nth-last-child(2),footer>button:nth-last-child(3){transform:none}
 .staff[data-page*=" / "] figure{height:17cqw;background-position:.4% 34%}
 .staff:is([data-page="02 / PROVINCIAL"],[data-page="03 / NATIONAL"]) figure{background-position:99.6% 36%}
 .staff[data-page="02 / PROVINCIAL"] figure{background-position:99.6% 5%}.staff[data-page="03 / NATIONAL"] figure{background-position:99.6% 14%}
-.inner[data-page="CONTACT"]{background:linear-gradient(90deg,#071326 20%,#091528ed 55%,#091528a3),url('./duo3.webp') right center/160% auto}
-.inner[data-page="CONTACT"] article{inset:11% 6% 12%;width:auto;display:grid;align-items:center}
-.contact{display:flex;align-items:center;justify-content:space-between}
-.contact h2{font-size:4.65cqw;line-height:1.36;margin:1.6cqw 0}
-.contact p{color:#d7e5ff;font-size:1.75cqw}
-.contact img{display:block;width:32cqw;background:white;padding:2.5cqw}
-.contactLink{margin-top:1cqw;color:#c7dcff;text-decoration:underline;text-underline-offset:.35em;font-size:1.55cqw}
+
+.inner[data-page="REGISTRATION"]>figure{filter:brightness(.19)}
+.contact{position:absolute;top:0;left:101%;width:88%;text-align:center}
+.contact a{color:white;text-decoration:none;font-size:2cqw;font-weight:600}
+.contact p{color:#d7e5ff;font-size:1.48cqw;margin:.5cqw 0}
+.contact img{display:block;width:29cqw;background:white;padding:2.2cqw;margin:0 auto 1.3cqw}

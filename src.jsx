@@ -55,14 +55,10 @@ function App(){
  })
  function btn(label,Icon,click,disabled=false){return <button title={label} aria-label={label} disabled={disabled} onClick={click}><Icon/></button>}
  return <main className={full?'full':''}><section data-page={roleArt.indexOf(tag)+1 || tag} className={menu?'menu':i?'inner':''} onTouchStart={e=>x.current=e.touches[0].clientX} onTouchEnd={e=>{let d=x.current-e.changedTouches[0].clientX;if(!menu&&Math.abs(d)>45)go(i+Math.sign(d))}}>
- {!menu && i>0 && tag!=='CONTACT' && tag!=='TEAM ROLES' && !overview && <figure key={tag} role="img" aria-label={tag==='REGISTRATION' ? 'เจ้าหน้าที่มอบบัตรผู้เข้าแข่งขัน ณ จุดลงทะเบียนอีสปอร์ต' : title}/>}
+ {!menu && i>0 && tag!=='TEAM ROLES' && !overview && <figure key={tag} role="img" aria-label={tag==='REGISTRATION' ? 'เจ้าหน้าที่มอบบัตรผู้เข้าแข่งขัน ณ จุดลงทะเบียนอีสปอร์ต' : title}/>}
  <header>ESPORTS <span>ACADEMY</span></header>
  {menu?<article><h2>เลือกสไลด์</h2><aside>{slides.map((s,n)=><button key={n} className={i===n?'active':''} onClick={()=>go(n)}><em>{num(n+1)}</em>{s[1]}</button>)}</aside></article>:
- <article key={i} aria-live="polite">{tag==='CONTACT'?<div className="contact">
- <div><label>CONTACT</label><h2>{rows.slice(0,rows.indexOf('จังหวัด'))}<br/>{rows.slice(rows.indexOf('จังหวัด'))}</h2>
- <p>สแกน QR Code หรือกดที่ภาพเพื่อติดต่อสมาคม</p></div>
- <a href="https://q.me-qr.com/tebn9okn" target="_blank" rel="noopener noreferrer"><img src={contactQR} alt={'QR Code ติดต่อ'+rows}/></a>
- </div>:!i?<><label>{tag}</label><h1 aria-label={title}><Reveal>{title}</Reveal></h1><p>{rows}</p><p>{note}</p></>:<>
+ <article key={i} aria-live="polite">{!i?<><label>{tag}</label><h1 aria-label={title}><Reveal>{title}</Reveal></h1><p>{rows}</p><p>{note}</p></>:<>
  {genres.includes(tag)?<div className="genre"><h2 aria-label={tag}><Reveal>{tag}</Reveal></h2><div className="gameName">{title}</div></div>:<><label>{roleNumber ? num(roleNumber)+' / ':''}{tag}</label><h2 aria-label={title}><Reveal>{title}</Reveal></h2></>}
  {tag==='TEAM ROLES' ? <div className="lineup">{rows.map((row,n)=>{
    const [name,description]=row.split('|')
@@ -71,9 +67,10 @@ function App(){
    </button>
  })}</div> :
  <div>{rows.map((row,n)=>{const [a,b]=row.split('|');if(overview) return <button className="staff" key={a} data-page={overview[n]} style={{"--n":n}} onClick={()=>go(slides.findIndex(s=>s[0]===overview[n]))}><figure aria-hidden="true"><em>{num(n+1)}</em></figure><span>{a}<ArrowUpRight/></span><div>{b}</div></button>;return <div className="row" key={a}><em>{tag==='BENEFITS'?React.createElement([BrainCircuit,Users,History][n]):num(n+1)}</em><span>{a}</span><div>{b}</div></div>})}</div>}
+ {tag==='REGISTRATION' && <div className="contact"><a href="https://q.me-qr.com/tebn9okn" target="_blank" rel="noopener noreferrer"><img src={contactQR} alt="QR Code ติดต่อสมาคมกีฬาอีสปอร์ตจังหวัดกำแพงเพชร"/>สมาคมกีฬาอีสปอร์ตจังหวัดกำแพงเพชร</a><p>สแกนหรือกดที่ QR Code เพื่อติดต่อสมาคม</p></div>}
  {tag==='REGISTRATION' && <div className="signup">
  <a download="Esport-registration.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent('\uFEFFแบบฟอร์มเตรียมสมัครอีสปอร์ต\r\nรายการแข่งขัน : \r\nเกม : \r\nชื่อผู้สมัครหรือผู้ประสานงานทีม : \r\nชื่อทีม (ถ้ามี) : \r\nรายชื่อผู้เล่น : \r\nช่องทางติดต่อกลับ : \r\n\r\nกรุณาตรวจสอบเงื่อนไขและส่งข้อมูลตามช่องทางที่ผู้จัดกำหนด การกรอกไฟล์นี้ยังไม่ใช่การลงทะเบียน')}><Download/>ดาวน์โหลดแบบฟอร์มสำหรับกรอก</a>
- <button className="contactLink" onClick={()=>go(last)}>ติดต่อสมาคมผ่าน QR Code ↗</button><p>การดาวน์โหลดแบบฟอร์มยังไม่ถือว่าลงทะเบียนแล้ว</p></div>}
+ <p>การดาวน์โหลดแบบฟอร์มยังไม่ถือว่าลงทะเบียนแล้ว</p></div>}
  {note&&<small>{note}</small>}</>}</article>}
  <footer>{btn(menu?'ปิดสารบัญ':'เลือกสไลด์',menu?X:LayoutGrid,()=>toggle(!menu))}
  <output>{num(i+1)} <span>/　{slides.length}</span></output>
@@ -83,6 +80,7 @@ function App(){
  </section></main>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 
