@@ -1,0 +1,195 @@
+*{box-sizing:border-box}
+body{background:#030304;color:white;font-family:"Noto Sans Thai",sans-serif}
+main{display:grid;place-items:center;height:100dvh}
+section{width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;background:center/cover url('./cover.webp');isolation:isolate;overflow:hidden}
+section:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 81%,#060608 99%);z-index:-1}
+.inner:before,.menu:before{background:linear-gradient(90deg,#09090bf5 40%,#08080af5 76%,#070709aa),linear-gradient(transparent 70%,black)}
+header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center}
+header{top:5.5%;font:600 1.6cqw "Noto Sans Thai";letter-spacing:.04em;gap:.36cqw}
+header span{color:#aaaab4}
+b{font:italic 2.4cqw/.9 "Noto Sans Thai";letter-spacing:-.09em;color:red;margin-right:.55cqw}
+article{position:absolute;left:5%;top:24%}
+
+label{font:600 1.15cqw "Noto Sans Thai";letter-spacing:.2em;display:flex;align-items:center;gap:1cqw}
+label:before{content:"";width:3.4cqw;height:.32cqw;background:red;transform:skew(-28deg)}
+h1{font:16.1cqw/1 "Noto Sans Thai";letter-spacing:-.03em;transform:skew(-10deg);margin:1.2cqw 0 1cqw -.1cqw;text-shadow:.34cqw .34cqw red}
+strong{display:block;position:relative;width:fit-content;font:italic 600 3.17cqw/1.4 "Noto Sans Thai";transform:rotate(-2deg);padding:0 .9cqw}
+strong:before{content:"";position:absolute;inset:-6% -5%;background:#0000ff;z-index:-1;clip-path:polygon(0 15%,8% 10%,3% 6%,90% 0,83% 5%,100% 3%,96% 19%,99% 23%,95% 71%,100% 73%,93% 82%,96% 90%,68% 94%,70% 98%,1% 100%,5% 84%,0 84%,4% 58%,1% 60%,5% 23%)}
+p{display:flex;align-items:center;gap:1.2cqw;margin:2.1cqw 0;font-size:1.55cqw}
+u{height:1.15cqw;width:.23cqw;transform:skew(-20deg);background:red}
+footer{bottom:2.8%;gap:.85cqw;color:#dddde4}
+button{font:inherit;cursor:pointer;background:none;border:0;color:white;display:grid;place-items:center;padding:0}
+footer>button{width:2.35cqw;height:2.35cqw;position:relative;color:inherit}
+footer>button:before{content:"";position:absolute;inset:-.4cqw}
+svg{width:1.4cqw;height:1.4cqw}
+footer>button:nth-last-child(2){background:#bd151d;color:white;transform:skew(-9deg)}
+footer>button:nth-last-child(3){border:1px solid #797981;transform:skew(-9deg)}
+footer>button:last-child{margin-left:1.3cqw}
+button:disabled{opacity:.42;cursor:default}
+footer>button:enabled:hover,aside button:hover,aside button.active{background:blue}
+output{font:1.13cqw "Noto Sans Thai";border-left:1px solid #555;padding-left:1.8cqw;margin-left:.5cqw}
+output span{font:.86cqw "Noto Sans Thai";color:#aaaab4;margin-left:.5cqw}
+nav{display:flex;flex:1;gap:.38cqw;margin:0 1.6cqw}
+nav button{flex:1;height:3cqw}
+nav button:after{content:'';width:100%;height:max(1px,.13cqw);background:#44444c}
+nav .done:after{background:#c1212b}
+@container (max-width:780px){
+ footer{bottom:1%;gap:1cqw}
+ footer>button{width:max(16px,2.8cqw);height:max(16px,2.8cqw)}
+ footer>button:before{inset:-2px}
+ svg{width:max(10px,1.65cqw);height:max(10px,1.65cqw)}
+ output{font-size:max(9px,1.4cqw)}
+ output span{font-size:max(7px,1.1cqw)}
+ nav button{min-height:20px}
+}
+nav button:hover:after{background:white}
+.inner article,.menu article{top:15%;width:87%}
+.inner label{color:#fff;letter-spacing:.12em}
+h2{font:italic 600 4cqw/1.35 "Noto Sans Thai";margin:.7cqw 0 1.2cqw}
+.row{border-top:1px solid #ffffff42;display:grid;grid-template-columns:5% 26% 69%;align-items:center;font-size:1.61cqw;line-height:1.45;padding:1cqw 0;min-height:5.5cqw;color:#eeeef5}
+.row span{font-weight:600;color:white}
+em{font:600 1.6cqw "Noto Sans Thai";color:#ff3939}
+small{display:block;font-size:1.45cqw;border-left:.48cqw solid blue;background:#151546;padding:.65cqw 1cqw;margin-top:.8cqw}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw}
+aside button{display:flex;gap:1.6cqw;padding:.72cqw 1.25cqw;background:#22222c;font-size:1.48cqw}
+aside em{color:white}
+
+@media(orientation:portrait){.full{overflow:hidden;position:relative}.full section{left:50%;top:50%;width:min(100dvh,177.77778vw);transform:translate(-50%,-50%) rotate(90deg);position:absolute}}
+
+section:not(.inner,.menu) article{top:17%;width:44%}
+h1{font-size:11cqw;display:inline-block}
+strong{margin:.4cqw 0 1.6cqw;font-size:2.9cqw}
+p{display:block;margin:.9cqw 0;font-size:1.68cqw;line-height:1.48;text-shadow:0 1px 4px black}
+section:not(.inner,.menu):before{background:linear-gradient(90deg,#08080988 42%,transparent 59%),linear-gradient(transparent 81%,#060608 99%)}
+.inner{background:#09090d;--accent:#ff3131}
+.inner:before{background:linear-gradient(0deg,#060609 7%,transparent 25%,transparent 85%,#08080bc9);z-index:-1}
+figure{margin:0;position:absolute;inset:0 auto auto 0;width:48%;height:93%;background-size:202% 100%;background-position:.4% center;z-index:-2;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
+[data-page="1"] figure,[data-page="2"] figure{background-image:url('./duo1.webp')}
+[data-page="3"] figure,[data-page="4"] figure{background-image:url('./duo2.webp')}
+[data-page="5"] figure{background-image:url('./duo3.webp')}
+.inner:is([data-page="2"],[data-page="4"]){--accent:#597bff}
+.inner:is([data-page="2"],[data-page="4"]) figure{left:auto;right:0;background-position:99.6% center;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.inner article{width:48%;top:12.5%;left:49%}
+.inner:is([data-page="2"],[data-page="4"]) article{left:5%}
+.inner h2{font-size:4.4cqw;margin:.3cqw 0 .65cqw}
+.inner label:before{background:var(--accent)}
+.inner .row{grid-template-columns:8% 92%;align-items:start;font-size:1.49cqw;padding:.78cqw 0;line-height:1.43}
+.row div{grid-column:2;color:#dadbe3}
+.inner .row span{font-size:1.78cqw}
+.inner em{color:var(--accent)}
+.inner header{text-shadow:0 2px 5px black}
+.inner[data-page="3"] figure{clip-path:polygon(0 0,86% 0,99% 100%,0 100%)}
+.inner[data-page="4"] figure{clip-path:polygon(0 0,100% 0,100% 100%,14% 100%)}
+.inner[data-page="5"] h2{background:blue;width:fit-content;padding:0 1.5cqw;transform:skew(-7deg)}
+
+
+
+section:not(.menu,.inner){background:#09090d}
+section:not(.menu,.inner):after{content:"";position:absolute;inset:0;z-index:-2;background:center/cover url("./cover.webp")}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(.6cqw)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+ figure,section:not(.menu,.inner):after{animation:fadeIn .48s ease-out both}
+ .menu article,article label,article p,.row{animation:riseIn .32s ease-out both}
+ .letter{animation:fadeIn .22s ease-out calc(80ms + var(--order)*36ms) both}
+ strong{animation:fadeIn .24s ease-out .25s both}
+ strong .letter{animation-delay:calc(280ms + var(--order)*32ms)}
+ article p:first-of-type{animation-delay:.48s}
+ article p+p{animation-delay:.61s}
+ .row:nth-child(1){animation-delay:.31s}
+ .row:nth-child(2){animation-delay:.44s}
+ .row:nth-child(3){animation-delay:.57s}
+}
+
+.inner[data-page="TOURNAMENTS"] figure{background-image:url('./duo3.webp');background-position:99.6% center}
+.inner[data-page="REGISTRATION"] figure{background:center/cover url('./registration.webp');filter:saturate(.88);right:0;left:auto;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.inner[data-page="REGISTRATION"] article{left:5%}
+.inner[data-page="REGISTRATION"] h2,.inner[data-page="TOURNAMENTS"] h2{font-size:3.95cqw}
+.signup a{display:flex;align-items:center;gap:1cqw;margin-top:1cqw;font-size:1.35cqw}
+
+.signup a{background:#1616e7;color:white;width:fit-content;text-decoration:none;padding:.85cqw 1.5cqw;font-weight:600;font-size:1.65cqw}
+.signup p{font-size:1.32cqw;color:#ccc}
+.inner[data-page="BENEFITS"] article{left:5%;width:90%;top:16%}
+.inner[data-page="BENEFITS"] figure{background:center 35%/cover url('./cover.webp');width:100%;clip-path:none;filter:brightness(.2)}
+.inner[data-page="BENEFITS"] article>div{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;margin-top:3cqw}
+.inner[data-page="BENEFITS"] .row{display:block;border-top:.3cqw solid red;font-size:1.64cqw}
+.inner[data-page="BENEFITS"] .row:nth-child(2){border-color:#4747ff}
+.inner[data-page="BENEFITS"] em{display:block;margin:1.2cqw 0}
+.inner[data-page="BENEFITS"] svg:not(footer svg){width:3.7cqw;height:3.7cqw;color:white}
+.inner[data-page="BENEFITS"] .row span{display:block;font-size:2cqw;margin-bottom:.85cqw}
+
+
+
+@media(prefers-reduced-motion:no-preference){
+ .row:nth-child(4),.signup{animation:riseIn .32s ease-out .66s both}
+}
+
+
+[data-page="MOBA"] figure,[data-page="FIGHTING"] figure{background-image:url('./games-a.webp')}
+[data-page="SPORT"] figure,[data-page="SIM RACING"] figure{background-image:url('./games-b.webp')}
+.inner:is([data-page="FIGHTING"],[data-page="SIM RACING"]) figure{
+ left:auto;right:0;background-position:99.6% center;
+ clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);
+}
+.inner:is([data-page="FIGHTING"],[data-page="SIM RACING"]) article{left:5%;--accent:#718aff}
+
+.inner article:has(.genre){top:10.7%}
+.inner .genre h2{font:7.4cqw/1.14 "Noto Sans Thai";transform:skew(-9deg);letter-spacing:.01em;text-shadow:.27cqw .27cqw #ff1010;margin:0 0 .6cqw .35cqw;white-space:nowrap}
+.inner:is([data-page="FIGHTING"],[data-page="SIM RACING"]) .genre h2{text-shadow:.27cqw .27cqw #2424ff}
+.gameName{width:fit-content;background:#ca1019;color:white;font:italic 600 2.1cqw/1.32 "Noto Sans Thai";padding:0 1.25cqw;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);margin-bottom:1cqw}
+.inner:is([data-page="FIGHTING"],[data-page="SIM RACING"]) .gameName{background:blue}
+@media(prefers-reduced-motion:no-preference){.gameName{animation:riseIn .3s ease-out .28s both}}
+.inner[data-page="TEAM ROLES"] article{left:5%;width:90%;top:13%}
+.lineup{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw;margin-top:1.3cqw}
+.lineup button{display:block;align-self:start;text-align:left;font-size:1.39cqw;line-height:1.45;color:#dcdce6}
+.lineup figure{position:static;width:100%;height:16cqw;clip-path:none;border-bottom:.35cqw solid red;animation:none}
+.lineup button:is([data-page="2"],[data-page="4"]) figure{background-position:99.6% center;border-color:blue}
+.lineup span{display:flex;align-items:center;gap:.7cqw;color:white;font-size:2cqw;font-weight:600;margin:.8cqw 0 .35cqw}
+.lineup button:nth-child(even) em{color:#7285ff}
+.lineup button:hover figure{filter:brightness(1.25)}
+@media(prefers-reduced-motion:no-preference){.lineup button{animation:riseIn .35s ease-out calc(.19s + var(--n)*.1s) both}}
+/* Presentation typography and palette */
+section.inner,section:not(.menu,.inner){background:#091528}
+section:not(.menu,.inner):after,figure{filter:saturate(.48)}
+section:not(.menu,.inner):before{background:linear-gradient(90deg,#091528 1%,#091528 41%,#091528c7 49%,transparent 73%),linear-gradient(transparent 75%,#081224)}
+header{font:600 1.18cqw "Noto Sans Thai";letter-spacing:.14em;border-left:.28cqw solid #ef5363;padding-left:.85cqw}
+header span,label{color:#bbd4ff}
+label:before{transform:none;height:.19cqw;width:2.3cqw}
+section:not(.menu,.inner) article{top:22%;width:45%}
+section:not(.menu,.inner) h1{font:600 5.8cqw/1.36 "Noto Sans Thai";transform:none;letter-spacing:0;text-shadow:none;margin:.8cqw 0 1.25cqw}
+section:not(.menu,.inner) p{font-size:1.72cqw;line-height:1.62;text-shadow:none;text-wrap:pretty;margin:1.35cqw 0}
+section:not(.menu,.inner) p+p{color:#cfdbeb}
+h2,.inner h2,em{font-style:normal}
+.inner h2{font-size:3.95cqw}
+.inner .genre h2{transform:none;text-shadow:none;font:600 6.3cqw/1.2 "Noto Sans Thai";margin-left:0}
+.inner:is([data-page="FIGHTING"],[data-page="SIM RACING"]) .genre h2{text-shadow:none}
+.inner article .genre .gameName,.inner[data-page="5"] h2{background:none;clip-path:none;transform:none;font-style:normal;padding:0}
+.inner article .genre .gameName{color:#b4d2ff;border-left:.3cqw solid #ed5265;padding-left:1cqw}
+.inner .lineup span{font-size:1.52cqw;gap:.45cqw}
+.lineup em{font-size:1.2cqw}
+footer>button:nth-last-child(2),footer>button:nth-last-child(3){transform:none}
+.inner[data-page="BENEFITS"] figure{filter:brightness(.14) saturate(.4)}
+.inner:not([data-page="BENEFITS"])>figure{clip-path:none;mask-image:linear-gradient(90deg,black 73%,transparent)}
+.inner:is([data-page="2"],[data-page="4"],[data-page="SIM RACING"],[data-page="FIGHTING"],[data-page="REGISTRATION"])>figure{mask-image:linear-gradient(270deg,black 73%,transparent)}
+@media(prefers-reduced-motion:no-preference){.letter{animation-delay:calc(60ms + var(--order)*24ms)}}
+
+.inner[data-page="ESPORTS TEAM"] article{left:5%;width:90%;top:15%}
+.inner[data-page="ESPORTS TEAM"] article>div{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw 5cqw;margin-top:2cqw}
+.inner[data-page="ESPORTS TEAM"] .row{grid-template-columns:12% 88%;gap:.6cqw 0;border-top:.18cqw solid #516781;padding-top:1.5cqw;font-size:1.65cqw;line-height:1.55}
+.inner[data-page="ESPORTS TEAM"] .row span{font-size:2.15cqw}
+.inner[data-page="ESPORTS TEAM"] .row svg{width:3cqw;height:3cqw;color:#ff6974}
+.inner[data-page="ESPORTS TEAM"] .row:nth-child(even) svg{color:#86afff}
+.menu aside button{padding:.54cqw 1.25cqw}
+
+.menu article{top:11%}
+.menu aside{gap:.36cqw}
+.menu aside button{padding:.32cqw 1.1cqw;line-height:1.45}
+.inner[data-page="ESPORTS TEAM"] button.row{text-align:left;justify-items:start}
+.inner[data-page="ESPORTS TEAM"] button.row:hover{border-color:#ff6974}
+[data-page="TEAM MANAGER"] figure,[data-page="HEAD COACH"] figure{background-image:url('./team-management.webp')}
+[data-page="ASSISTANT COACH"] figure,[data-page="TEAM COORDINATOR"] figure{background-image:url('./team-support.webp')}
+.inner:is([data-page="HEAD COACH"],[data-page="TEAM COORDINATOR"])>figure{
+ left:auto;right:0;background-position:99.6% center;mask-image:linear-gradient(270deg,black 73%,transparent)
+}
+.inner:is([data-page="HEAD COACH"],[data-page="TEAM COORDINATOR"]) article{left:5%;--accent:#86afff}
+

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+font-preview/
+.env
+.env.*
+*.log
+*-preview.jpg
+intro.jpg
