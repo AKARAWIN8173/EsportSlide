@@ -1,7 +1,7 @@
 import contactQR from './contact.png'
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowLeft,ArrowRight,LayoutGrid,Maximize,Minimize,X,BrainCircuit,Users,History,Download,ArrowUpRight} from 'lucide-react'
+import {ArrowLeft,ArrowRight,LayoutGrid,Maximize,Minimize,X,BrainCircuit,Users,History,ArrowUpRight} from 'lucide-react'
 import '@fontsource/noto-sans-thai/latin-400.css'
 import '@fontsource/noto-sans-thai/thai-400.css'
 import '@fontsource/noto-sans-thai/thai-600.css'
@@ -59,7 +59,7 @@ function App(){
  <header>ESPORTS <span>ACADEMY</span></header>
  {menu?<article><h2>เลือกสไลด์</h2><aside>{slides.map((s,n)=><button key={n} className={i===n?'active':''} onClick={()=>go(n)}><em>{num(n+1)}</em>{s[1]}</button>)}</aside></article>:
  <article key={i} aria-live="polite">{tag==='CLOSING'?<div className="closing"><h2 aria-label={title}><Reveal>{title}</Reveal></h2><p>{rows}</p></div>:!i?<><label>{tag}</label><h1 aria-label={title}><Reveal>{title}</Reveal></h1><p>{rows}</p><p>{note}</p></>:<>
- {genres.includes(tag)?<div className="genre"><h2 aria-label={tag}><Reveal>{tag}</Reveal></h2><div className="gameName">{title}</div></div>:<><label>{roleNumber ? num(roleNumber)+' / ':''}{tag}</label><h2 aria-label={title}><Reveal>{title}</Reveal></h2></>}
+ {genres.includes(tag)?<div className="genre"><h2 aria-label={tag}><Reveal>{tag}</Reveal></h2><div className="gameName">{title}</div></div>:<><label>{roleNumber ? num(roleNumber)+' / ':''}{tag==='REGISTRATION'?'CONTACT':tag}</label><h2 aria-label={title}><Reveal>{title}</Reveal></h2></>}
  {tag==='TEAM ROLES' ? <div className="lineup">{rows.map((row,n)=>{
    const [name,description]=row.split('|')
    return <button key={name} data-page={roleArt.indexOf(roles[n])+1} onClick={()=>go(slides.findIndex(s=>s[0]===roles[n]))} style={{'--n':n}}>
@@ -68,9 +68,7 @@ function App(){
  })}</div> :
  <div>{rows.map((row,n)=>{const [a,b]=row.split('|');if(overview) return <button className="staff" key={a} data-page={overview[n]} style={{"--n":n}} onClick={()=>go(slides.findIndex(s=>s[0]===overview[n]))}><figure aria-hidden="true"><em>{num(n+1)}</em></figure><span>{a}<ArrowUpRight/></span><div>{b}</div></button>;return <div className="row" key={a}><em>{tag==='BENEFITS'?React.createElement([BrainCircuit,Users,History][n]):num(n+1)}</em><span>{a}</span><div>{b}</div></div>})}</div>}
  {tag==='REGISTRATION' && <div className="contact"><a href="https://q.me-qr.com/tebn9okn" target="_blank" rel="noopener noreferrer"><img src={contactQR} alt="QR Code ติดต่อสมาคมกีฬาอีสปอร์ตจังหวัดกำแพงเพชร"/>สมาคมกีฬาอีสปอร์ตจังหวัดกำแพงเพชร</a><p>สแกนหรือกดที่ QR Code เพื่อติดต่อสมาคม</p></div>}
- {tag==='REGISTRATION' && <div className="signup">
- <a download="Esport-registration.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent('\uFEFFแบบฟอร์มเตรียมสมัครอีสปอร์ต\r\nรายการแข่งขัน : \r\nเกม : \r\nชื่อผู้สมัครหรือผู้ประสานงานทีม : \r\nชื่อทีม (ถ้ามี) : \r\nรายชื่อผู้เล่น : \r\nช่องทางติดต่อกลับ : \r\n\r\nกรุณาตรวจสอบเงื่อนไขและส่งข้อมูลตามช่องทางที่ผู้จัดกำหนด การกรอกไฟล์นี้ยังไม่ใช่การลงทะเบียน')}><Download/>ดาวน์โหลดแบบฟอร์มสำหรับกรอก</a>
- <p>การดาวน์โหลดแบบฟอร์มยังไม่ถือว่าลงทะเบียนแล้ว</p></div>}
+ 
  {note&&<small>{note}</small>}</>}</article>}
  <footer>{btn(menu?'ปิดสารบัญ':'เลือกสไลด์',menu?X:LayoutGrid,()=>toggle(!menu))}
  <output>{num(i+1)} <span>/　{slides.length}</span></output>
@@ -80,6 +78,8 @@ function App(){
  </section></main>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
+
 
 
 
