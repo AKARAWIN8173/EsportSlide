@@ -65,7 +65,7 @@ function App(){
    </button>
  })}</div> :
  <div>{rows.map((row,n)=>{const [a,b]=row.split('|');if(tag==='ESPORTS TEAM') return <button className="row" key={a} onClick={()=>go(slides.findIndex(s=>s[0]===staff[n]))}><em>{React.createElement([BriefcaseBusiness,Presentation,ChartNoAxesCombined,CalendarCheck][n])}</em><span>{a}</span><div>{b}</div></button>;return <div className="row" key={a}><em>{tag==='BENEFITS'?React.createElement([BrainCircuit,Users,History][n]):num(n+1)}</em><span>{a}</span><div>{b}</div></div>})}</div>}
- {i===last && <div className="signup">
+ {tag==='REGISTRATION' && <div className="signup">
  <a download="Esport-registration.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent('\uFEFFแบบฟอร์มเตรียมสมัครอีสปอร์ต\r\nรายการแข่งขัน : \r\nเกม : \r\nชื่อผู้สมัครหรือผู้ประสานงานทีม : \r\nชื่อทีม (ถ้ามี) : \r\nรายชื่อผู้เล่น : \r\nช่องทางติดต่อกลับ : \r\n\r\nกรุณาตรวจสอบเงื่อนไขและส่งข้อมูลตามช่องทางที่ผู้จัดกำหนด การกรอกไฟล์นี้ยังไม่ใช่การลงทะเบียน')}><Download/>ดาวน์โหลดแบบฟอร์มสำหรับกรอก</a>
  <p>ยังไม่มีช่องทางติดต่อผู้จัดหรือลิงก์สมัครในสไลด์นี้<br/>การดาวน์โหลดแบบฟอร์มยังไม่ถือว่าลงทะเบียนแล้ว</p></div>}
  {note&&<small>{note}</small>}</>}</article>}
@@ -77,6 +77,7 @@ function App(){
  </section></main>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 

@@ -193,3 +193,11 @@ footer>button:nth-last-child(2),footer>button:nth-last-child(3){transform:none}
 }
 .inner:is([data-page="HEAD COACH"],[data-page="TEAM COORDINATOR"]) article{left:5%;--accent:#86afff}
 
+.inner[data-page*=" / "] h2{font-size:3.65cqw}
+[data-page="01 / SCHOOL"] figure{background-image:url('./duo1.webp')}
+[data-page="02 / PROVINCIAL"] figure{background-image:url('./team-management.webp');background-position:99.6% center}
+[data-page="03 / NATIONAL"] figure{background-image:url('./duo3.webp');background-position:99.6% center}
+.inner[data-page="02 / PROVINCIAL"]>figure{left:auto;right:0;mask-image:linear-gradient(270deg,black 73%,transparent)}
+.inner[data-page="02 / PROVINCIAL"] article{left:5%;--accent:#86afff}
+.menu aside{grid-template-columns:repeat(3,1fr)}
+.menu aside button{font-size:1.28cqw;gap:.7cqw;padding:.65cqw;text-align:left}
