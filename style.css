@@ -206,3 +206,8 @@ footer>button:nth-last-child(2),footer>button:nth-last-child(3){transform:none}
 .staff:is(:hover,:focus-visible) span{color:var(--tone)}
 @media(prefers-reduced-motion:no-preference){.staff{animation:riseIn .35s ease-out calc(.15s + var(--n)*.11s) both}}
 
+.inner[data-page="ATHLETE DEVELOPMENT"] article{left:5%;width:90%;top:13%}
+.inner[data-page="ATHLETE DEVELOPMENT"] article>div{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw;margin-top:1.4cqw}
+.staff[data-page*=" / "] figure{height:17cqw;background-position:.4% 34%}
+.staff:is([data-page="02 / PROVINCIAL"],[data-page="03 / NATIONAL"]) figure{background-position:99.6% 36%}
+.staff[data-page="02 / PROVINCIAL"] figure{background-position:99.6% 5%}.staff[data-page="03 / NATIONAL"] figure{background-position:99.6% 14%}

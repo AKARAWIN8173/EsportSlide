@@ -29,6 +29,7 @@ function App(){
  const [i,set]=useState(0),[menu,toggle]=useState(false),[full,expand]=useState(false)
  const x=useRef(0)
  const [tag,title,rows,note]=slides[i]
+ const overview=tag==='ATHLETE DEVELOPMENT'?['01 / SCHOOL','02 / PROVINCIAL','03 / NATIONAL']:tag==='ESPORTS TEAM'?staff:null
  const roleNumber=roles.indexOf(tag)+1 || staff.indexOf(tag)+1
  function go(n){set(Math.max(0,Math.min(last,n)));toggle(false)}
  function screen(){
@@ -53,7 +54,7 @@ function App(){
  })
  function btn(label,Icon,click,disabled=false){return <button title={label} aria-label={label} disabled={disabled} onClick={click}><Icon/></button>}
  return <main className={full?'full':''}><section data-page={roleArt.indexOf(tag)+1 || tag} className={menu?'menu':i?'inner':''} onTouchStart={e=>x.current=e.touches[0].clientX} onTouchEnd={e=>{let d=x.current-e.changedTouches[0].clientX;if(!menu&&Math.abs(d)>45)go(i+Math.sign(d))}}>
- {!menu && i>0 && tag!=='TEAM ROLES' && tag!=='ESPORTS TEAM' && <figure key={tag} role="img" aria-label={tag==='REGISTRATION' ? 'เจ้าหน้าที่มอบบัตรผู้เข้าแข่งขัน ณ จุดลงทะเบียนอีสปอร์ต' : title}/>}
+ {!menu && i>0 && tag!=='TEAM ROLES' && !overview && <figure key={tag} role="img" aria-label={tag==='REGISTRATION' ? 'เจ้าหน้าที่มอบบัตรผู้เข้าแข่งขัน ณ จุดลงทะเบียนอีสปอร์ต' : title}/>}
  <header>ESPORTS <span>ACADEMY</span></header>
  {menu?<article><h2>เลือกสไลด์</h2><aside>{slides.map((s,n)=><button key={n} className={i===n?'active':''} onClick={()=>go(n)}><em>{num(n+1)}</em>{s[1]}</button>)}</aside></article>:
  <article key={i} aria-live="polite">{!i?<><label>{tag}</label><h1 aria-label={title}><Reveal>{title}</Reveal></h1><p>{rows}</p><p>{note}</p></>:<>
@@ -64,7 +65,7 @@ function App(){
     <figure aria-hidden="true"/><span><em>{num(n+1)}</em>{name}</span>{description}
    </button>
  })}</div> :
- <div>{rows.map((row,n)=>{const [a,b]=row.split('|');if(tag==='ESPORTS TEAM') return <button className="staff" key={a} data-page={staff[n]} style={{"--n":n}} onClick={()=>go(slides.findIndex(s=>s[0]===staff[n]))}><figure aria-hidden="true"><em>{num(n+1)}</em></figure><span>{a}<ArrowUpRight/></span><div>{b}</div></button>;return <div className="row" key={a}><em>{tag==='BENEFITS'?React.createElement([BrainCircuit,Users,History][n]):num(n+1)}</em><span>{a}</span><div>{b}</div></div>})}</div>}
+ <div>{rows.map((row,n)=>{const [a,b]=row.split('|');if(overview) return <button className="staff" key={a} data-page={overview[n]} style={{"--n":n}} onClick={()=>go(slides.findIndex(s=>s[0]===overview[n]))}><figure aria-hidden="true"><em>{num(n+1)}</em></figure><span>{a}<ArrowUpRight/></span><div>{b}</div></button>;return <div className="row" key={a}><em>{tag==='BENEFITS'?React.createElement([BrainCircuit,Users,History][n]):num(n+1)}</em><span>{a}</span><div>{b}</div></div>})}</div>}
  {tag==='REGISTRATION' && <div className="signup">
  <a download="Esport-registration.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent('\uFEFFแบบฟอร์มเตรียมสมัครอีสปอร์ต\r\nรายการแข่งขัน : \r\nเกม : \r\nชื่อผู้สมัครหรือผู้ประสานงานทีม : \r\nชื่อทีม (ถ้ามี) : \r\nรายชื่อผู้เล่น : \r\nช่องทางติดต่อกลับ : \r\n\r\nกรุณาตรวจสอบเงื่อนไขและส่งข้อมูลตามช่องทางที่ผู้จัดกำหนด การกรอกไฟล์นี้ยังไม่ใช่การลงทะเบียน')}><Download/>ดาวน์โหลดแบบฟอร์มสำหรับกรอก</a>
  <p>ยังไม่มีช่องทางติดต่อผู้จัดหรือลิงก์สมัครในสไลด์นี้<br/>การดาวน์โหลดแบบฟอร์มยังไม่ถือว่าลงทะเบียนแล้ว</p></div>}
@@ -77,6 +78,7 @@ function App(){
  </section></main>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 
