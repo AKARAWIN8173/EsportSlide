@@ -173,19 +173,11 @@ footer>button:nth-last-child(2),footer>button:nth-last-child(3){transform:none}
 .inner:is([data-page="2"],[data-page="4"],[data-page="SIM RACING"],[data-page="FIGHTING"],[data-page="REGISTRATION"])>figure{mask-image:linear-gradient(270deg,black 73%,transparent)}
 @media(prefers-reduced-motion:no-preference){.letter{animation-delay:calc(60ms + var(--order)*24ms)}}
 
-.inner[data-page="ESPORTS TEAM"] article{left:5%;width:90%;top:15%}
-.inner[data-page="ESPORTS TEAM"] article>div{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw 5cqw;margin-top:2cqw}
-.inner[data-page="ESPORTS TEAM"] .row{grid-template-columns:12% 88%;gap:.6cqw 0;border-top:.18cqw solid #516781;padding-top:1.5cqw;font-size:1.65cqw;line-height:1.55}
-.inner[data-page="ESPORTS TEAM"] .row span{font-size:2.15cqw}
-.inner[data-page="ESPORTS TEAM"] .row svg{width:3cqw;height:3cqw;color:#ff6974}
-.inner[data-page="ESPORTS TEAM"] .row:nth-child(even) svg{color:#86afff}
 .menu aside button{padding:.54cqw 1.25cqw}
 
 .menu article{top:11%}
 .menu aside{gap:.36cqw}
 .menu aside button{padding:.32cqw 1.1cqw;line-height:1.45}
-.inner[data-page="ESPORTS TEAM"] button.row{text-align:left;justify-items:start}
-.inner[data-page="ESPORTS TEAM"] button.row:hover{border-color:#ff6974}
 [data-page="TEAM MANAGER"] figure,[data-page="HEAD COACH"] figure{background-image:url('./team-management.webp')}
 [data-page="ASSISTANT COACH"] figure,[data-page="TEAM COORDINATOR"] figure{background-image:url('./team-support.webp')}
 .inner:is([data-page="HEAD COACH"],[data-page="TEAM COORDINATOR"])>figure{
@@ -201,3 +193,16 @@ footer>button:nth-last-child(2),footer>button:nth-last-child(3){transform:none}
 .inner[data-page="02 / PROVINCIAL"] article{left:5%;--accent:#86afff}
 .menu aside{grid-template-columns:repeat(3,1fr)}
 .menu aside button{font-size:1.28cqw;gap:.7cqw;padding:.65cqw;text-align:left}
+.inner[data-page="ESPORTS TEAM"] article{left:5%;width:90%;top:13%}
+.inner[data-page="ESPORTS TEAM"] article>div{display:grid;grid-template-columns:repeat(4,1fr);gap:1.65cqw;margin-top:1.4cqw}
+.staff{--tone:#ff6474;display:block;text-align:left;align-self:start;color:#d6dfeb;font-size:1.45cqw;line-height:1.55;text-wrap:pretty}
+.staff:nth-child(even){--tone:#83b7ff}
+.staff figure{position:relative;inset:auto;width:100%;height:18cqw;background-size:202% auto;background-position:.4% 28%;clip-path:none;border-bottom:.25cqw solid var(--tone);filter:saturate(.73);animation:none;z-index:auto}
+.staff:nth-child(even) figure{background-position:99.6% 28%}
+.staff em{position:absolute;bottom:0;left:0;padding:.32cqw .9cqw;color:white;background:#091528;font-size:1.3cqw;letter-spacing:.1em}
+.staff span{width:100%;display:flex;justify-content:space-between;align-items:center;margin:1.05cqw 0 .52cqw;font-weight:600;color:white;font-size:1.94cqw}
+.staff svg{color:var(--tone);width:1.65cqw;height:1.65cqw}
+.staff:is(:hover,:focus-visible) figure{filter:saturate(1.1) brightness(1.12)}
+.staff:is(:hover,:focus-visible) span{color:var(--tone)}
+@media(prefers-reduced-motion:no-preference){.staff{animation:riseIn .35s ease-out calc(.15s + var(--n)*.11s) both}}
+
