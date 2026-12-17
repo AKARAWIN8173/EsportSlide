@@ -55,10 +55,10 @@ function App(){
  })
  function btn(label,Icon,click,disabled=false){return <button title={label} aria-label={label} disabled={disabled} onClick={click}><Icon/></button>}
  return <main className={full?'full':''}><section data-page={roleArt.indexOf(tag)+1 || tag} className={menu?'menu':i?'inner':''} onTouchStart={e=>x.current=e.touches[0].clientX} onTouchEnd={e=>{let d=x.current-e.changedTouches[0].clientX;if(!menu&&Math.abs(d)>45)go(i+Math.sign(d))}}>
- {!menu && i>0 && tag!=='TEAM ROLES' && !overview && <figure key={tag} role="img" aria-label={tag==='REGISTRATION' ? 'เจ้าหน้าที่มอบบัตรผู้เข้าแข่งขัน ณ จุดลงทะเบียนอีสปอร์ต' : title}/>}
+ {!menu && i>0 && tag!=='CLOSING' && tag!=='TEAM ROLES' && !overview && <figure key={tag} role="img" aria-label={tag==='REGISTRATION' ? 'เจ้าหน้าที่มอบบัตรผู้เข้าแข่งขัน ณ จุดลงทะเบียนอีสปอร์ต' : title}/>}
  <header>ESPORTS <span>ACADEMY</span></header>
  {menu?<article><h2>เลือกสไลด์</h2><aside>{slides.map((s,n)=><button key={n} className={i===n?'active':''} onClick={()=>go(n)}><em>{num(n+1)}</em>{s[1]}</button>)}</aside></article>:
- <article key={i} aria-live="polite">{!i?<><label>{tag}</label><h1 aria-label={title}><Reveal>{title}</Reveal></h1><p>{rows}</p><p>{note}</p></>:<>
+ <article key={i} aria-live="polite">{tag==='CLOSING'?<div className="closing"><h2 aria-label={title}><Reveal>{title}</Reveal></h2><p>{rows}</p></div>:!i?<><label>{tag}</label><h1 aria-label={title}><Reveal>{title}</Reveal></h1><p>{rows}</p><p>{note}</p></>:<>
  {genres.includes(tag)?<div className="genre"><h2 aria-label={tag}><Reveal>{tag}</Reveal></h2><div className="gameName">{title}</div></div>:<><label>{roleNumber ? num(roleNumber)+' / ':''}{tag}</label><h2 aria-label={title}><Reveal>{title}</Reveal></h2></>}
  {tag==='TEAM ROLES' ? <div className="lineup">{rows.map((row,n)=>{
    const [name,description]=row.split('|')
@@ -80,6 +80,7 @@ function App(){
  </section></main>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 

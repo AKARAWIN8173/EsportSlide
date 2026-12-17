@@ -217,3 +217,10 @@ footer>button:nth-last-child(2),footer>button:nth-last-child(3){transform:none}
 .contact a{color:white;text-decoration:none;font-size:2cqw;font-weight:600}
 .contact p{color:#d7e5ff;font-size:1.48cqw;margin:.5cqw 0}
 .contact img{display:block;width:29cqw;background:white;padding:2.2cqw;margin:0 auto 1.3cqw}
+.inner[data-page="CLOSING"]{background:linear-gradient(0deg,#061022 3%,#07152adb 37%,#08142755 85%),url('./duo3.webp') 99.6% 44%/202% auto}
+.inner[data-page="CLOSING"] article{inset:10% 0 12%;width:100%;display:grid;place-items:center;text-align:center}
+.closing{margin-top:12cqw}
+.inner .closing h2{font-size:6.3cqw;text-shadow:0 .25cqw 1.4cqw #040a18}
+.closing p{font-size:2.25cqw;color:#edf3ff}
+.closing p:before{content:"";display:block;margin:1.3cqw auto 1.65cqw;width:8cqw;height:.32cqw;background:linear-gradient(90deg,#f33 50%,#527aff 50%)}
+
